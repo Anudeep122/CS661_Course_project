@@ -1,0 +1,10 @@
+pandas>=2.0
+numpy>=1.24
+missingno>=0.5
+matplotlib>=3.7
+seaborn>=0.13
+pyarrow>=14.0
+dash>=2.17
+dash-bootstrap-components>=1.6
+plotly>=5.22
+country_converter>=1.2

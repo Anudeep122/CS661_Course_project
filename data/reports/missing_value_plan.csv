@@ -1,0 +1,132 @@
+column,missing_count,missing_pct,treatment,reason
+country,0,0.0,keep_missing,Identifier columns must never be imputed
+year,0,0.0,keep_missing,Identifier columns must never be imputed
+iso_code,6112,26.15,keep_missing,Identifier columns must never be imputed
+population,4483,19.18,conditional_forward_fill,Keep missing for aggregates; optional within-country forward-fill for gaps <= 2 years
+gdp,11597,49.61,conditional_forward_fill,Keep missing for aggregates; optional within-country forward-fill for gaps <= 2 years
+biofuel_cons_change_pct,21307,91.15,keep_missing,First observation year and sparse reporting produce inherent NaN
+biofuel_cons_change_twh,15474,66.19,keep_missing,First observation year and sparse reporting produce inherent NaN
+biofuel_cons_per_capita,17039,72.89,keep_missing,OWID-derived per-capita values; re-deriving risks inconsistency
+biofuel_consumption,15320,65.53,keep_missing,Technology not deployed or not reported in early years
+biofuel_elec_per_capita,17362,74.27,keep_missing,OWID-derived per-capita values; re-deriving risks inconsistency
+biofuel_electricity,17040,72.89,keep_missing,Technology not deployed or not reported in early years
+biofuel_share_elec,17066,73.0,keep_missing,Share cannot be reliably derived without totals; absence is meaningful
+biofuel_share_energy,16998,72.71,keep_missing,Share cannot be reliably derived without totals; absence is meaningful
+carbon_intensity_elec,17045,72.91,keep_missing,Ember coverage starts later; structural missingness
+coal_cons_change_pct,17550,75.07,keep_missing,First observation year and sparse reporting produce inherent NaN
+coal_cons_change_twh,17084,73.08,keep_missing,First observation year and sparse reporting produce inherent NaN
+coal_cons_per_capita,18232,77.99,keep_missing,OWID-derived per-capita values; re-deriving risks inconsistency
+coal_consumption,16972,72.6,keep_missing,Absence indicates no reporting or technology not deployed
+coal_elec_per_capita,16891,72.25,keep_missing,OWID-derived per-capita values; re-deriving risks inconsistency
+coal_electricity,16209,69.34,keep_missing,Absence indicates no reporting or technology not deployed
+coal_prod_change_pct,13455,57.56,keep_missing,First observation year and sparse reporting produce inherent NaN
+coal_prod_change_twh,6815,29.15,keep_missing,First observation year and sparse reporting produce inherent NaN
+coal_prod_per_capita,8569,36.66,keep_missing,OWID-derived per-capita values; re-deriving risks inconsistency
+coal_production,6555,28.04,keep_missing,Absence indicates no reporting or technology not deployed
+coal_share_elec,16235,69.45,keep_missing,Share cannot be reliably derived without totals; absence is meaningful
+coal_share_energy,16998,72.71,keep_missing,Share cannot be reliably derived without totals; absence is meaningful
+electricity_demand,16999,72.72,keep_missing,Default: preserve structural missingness for visual analytics
+electricity_demand_per_capita,17321,74.09,keep_missing,OWID-derived per-capita values; re-deriving risks inconsistency
+electricity_generation,15464,66.15,keep_missing,Default: preserve structural missingness for visual analytics
+electricity_share_energy,19274,82.45,keep_missing,Share cannot be reliably derived without totals; absence is meaningful
+energy_cons_change_pct,10632,45.48,keep_missing,First observation year and sparse reporting produce inherent NaN
+energy_cons_change_twh,10399,44.48,keep_missing,First observation year and sparse reporting produce inherent NaN
+energy_per_capita,12291,52.58,keep_missing,OWID-derived per-capita values; re-deriving risks inconsistency
+energy_per_gdp,15495,66.28,keep_missing,OWID-derived per-capita values; re-deriving risks inconsistency
+fossil_cons_change_pct,17110,73.19,keep_missing,First observation year and sparse reporting produce inherent NaN
+fossil_cons_change_twh,17084,73.08,keep_missing,First observation year and sparse reporting produce inherent NaN
+fossil_elec_per_capita,16851,72.08,keep_missing,OWID-derived per-capita values; re-deriving risks inconsistency
+fossil_electricity,16169,69.17,keep_missing,Absence indicates no reporting or technology not deployed
+fossil_energy_per_capita,18232,77.99,keep_missing,OWID-derived per-capita values; re-deriving risks inconsistency
+fossil_fuel_consumption,16972,72.6,keep_missing,Absence indicates no reporting or technology not deployed
+fossil_share_elec,16195,69.28,keep_missing,Share cannot be reliably derived without totals; absence is meaningful
+fossil_share_energy,16998,72.71,keep_missing,Share cannot be reliably derived without totals; absence is meaningful
+gas_cons_change_pct,17734,75.86,keep_missing,First observation year and sparse reporting produce inherent NaN
+gas_cons_change_twh,17084,73.08,keep_missing,First observation year and sparse reporting produce inherent NaN
+gas_consumption,16972,72.6,keep_missing,Absence indicates no reporting or technology not deployed
+gas_elec_per_capita,17034,72.87,keep_missing,OWID-derived per-capita values; re-deriving risks inconsistency
+gas_electricity,16352,69.95,keep_missing,Absence indicates no reporting or technology not deployed
+gas_energy_per_capita,18232,77.99,keep_missing,OWID-derived per-capita values; re-deriving risks inconsistency
+gas_prod_change_pct,15274,65.34,keep_missing,First observation year and sparse reporting produce inherent NaN
+gas_prod_change_twh,6387,27.32,keep_missing,First observation year and sparse reporting produce inherent NaN
+gas_prod_per_capita,8349,35.71,keep_missing,OWID-derived per-capita values; re-deriving risks inconsistency
+gas_production,6126,26.21,keep_missing,Absence indicates no reporting or technology not deployed
+gas_share_elec,16378,70.06,keep_missing,Share cannot be reliably derived without totals; absence is meaningful
+gas_share_energy,16998,72.71,keep_missing,Share cannot be reliably derived without totals; absence is meaningful
+greenhouse_gas_emissions,17349,74.21,keep_missing,Ember coverage starts later; structural missingness
+hydro_cons_change_pct,17691,75.68,keep_missing,First observation year and sparse reporting produce inherent NaN
+hydro_cons_change_twh,17084,73.08,keep_missing,First observation year and sparse reporting produce inherent NaN
+hydro_consumption,16972,72.6,keep_missing,Absence indicates no reporting or technology not deployed
+hydro_elec_per_capita,14876,63.64,keep_missing,OWID-derived per-capita values; re-deriving risks inconsistency
+hydro_electricity,13774,58.92,keep_missing,Absence indicates no reporting or technology not deployed
+hydro_energy_per_capita,18232,77.99,keep_missing,OWID-derived per-capita values; re-deriving risks inconsistency
+hydro_share_elec,15600,66.73,keep_missing,Share cannot be reliably derived without totals; absence is meaningful
+hydro_share_energy,16998,72.71,keep_missing,Share cannot be reliably derived without totals; absence is meaningful
+low_carbon_cons_change_pct,17475,74.75,keep_missing,First observation year and sparse reporting produce inherent NaN
+low_carbon_cons_change_twh,17084,73.08,keep_missing,First observation year and sparse reporting produce inherent NaN
+low_carbon_consumption,16972,72.6,keep_missing,Absence indicates no reporting or technology not deployed
+low_carbon_elec_per_capita,14781,63.23,keep_missing,OWID-derived per-capita values; re-deriving risks inconsistency
+low_carbon_electricity,13679,58.51,keep_missing,Absence indicates no reporting or technology not deployed
+low_carbon_energy_per_capita,18232,77.99,keep_missing,OWID-derived per-capita values; re-deriving risks inconsistency
+low_carbon_share_elec,15505,66.33,keep_missing,Share cannot be reliably derived without totals; absence is meaningful
+low_carbon_share_energy,16998,72.71,keep_missing,Share cannot be reliably derived without totals; absence is meaningful
+net_elec_imports,17321,74.09,keep_missing,Default: preserve structural missingness for visual analytics
+net_elec_imports_share_demand,17345,74.2,keep_missing,Share cannot be reliably derived without totals; absence is meaningful
+nuclear_cons_change_pct,20798,88.97,keep_missing,First observation year and sparse reporting produce inherent NaN
+nuclear_cons_change_twh,15660,66.99,keep_missing,First observation year and sparse reporting produce inherent NaN
+nuclear_consumption,15518,66.38,keep_missing,Absence indicates no reporting or technology not deployed
+nuclear_elec_per_capita,14287,61.12,keep_missing,OWID-derived per-capita values; re-deriving risks inconsistency
+nuclear_electricity,13185,56.4,keep_missing,Absence indicates no reporting or technology not deployed
+nuclear_energy_per_capita,16792,71.83,keep_missing,OWID-derived per-capita values; re-deriving risks inconsistency
+nuclear_share_elec,15659,66.98,keep_missing,Share cannot be reliably derived without totals; absence is meaningful
+nuclear_share_energy,16998,72.71,keep_missing,Share cannot be reliably derived without totals; absence is meaningful
+oil_cons_change_pct,17110,73.19,keep_missing,First observation year and sparse reporting produce inherent NaN
+oil_cons_change_twh,17084,73.08,keep_missing,First observation year and sparse reporting produce inherent NaN
+oil_consumption,16972,72.6,keep_missing,Absence indicates no reporting or technology not deployed
+oil_elec_per_capita,16912,72.34,keep_missing,OWID-derived per-capita values; re-deriving risks inconsistency
+oil_electricity,16230,69.43,keep_missing,Absence indicates no reporting or technology not deployed
+oil_energy_per_capita,18232,77.99,keep_missing,OWID-derived per-capita values; re-deriving risks inconsistency
+oil_prod_change_pct,13195,56.44,keep_missing,First observation year and sparse reporting produce inherent NaN
+oil_prod_change_twh,5648,24.16,keep_missing,First observation year and sparse reporting produce inherent NaN
+oil_prod_per_capita,7803,33.38,keep_missing,OWID-derived per-capita values; re-deriving risks inconsistency
+oil_production,5385,23.04,keep_missing,Absence indicates no reporting or technology not deployed
+oil_share_elec,16256,69.54,keep_missing,Share cannot be reliably derived without totals; absence is meaningful
+oil_share_energy,16998,72.71,keep_missing,Share cannot be reliably derived without totals; absence is meaningful
+other_renewable_consumption,16972,72.6,keep_missing,Absence indicates no reporting or technology not deployed
+other_renewable_electricity,13707,58.63,keep_missing,Absence indicates no reporting or technology not deployed
+other_renewable_exc_biofuel_electricity,17661,75.55,keep_missing,Absence indicates no reporting or technology not deployed
+other_renewables_cons_change_pct,19389,82.94,keep_missing,First observation year and sparse reporting produce inherent NaN
+other_renewables_cons_change_twh,17084,73.08,keep_missing,First observation year and sparse reporting produce inherent NaN
+other_renewables_elec_per_capita,14809,63.35,keep_missing,OWID-derived per-capita values; re-deriving risks inconsistency
+other_renewables_elec_per_capita_exc_biofuel,17983,76.93,keep_missing,OWID-derived per-capita values; re-deriving risks inconsistency
+other_renewables_energy_per_capita,18232,77.99,keep_missing,OWID-derived per-capita values; re-deriving risks inconsistency
+other_renewables_share_elec,15533,66.45,keep_missing,Share cannot be reliably derived without totals; absence is meaningful
+other_renewables_share_elec_exc_biofuel,17687,75.66,keep_missing,Share cannot be reliably derived without totals; absence is meaningful
+other_renewables_share_energy,16998,72.71,keep_missing,Share cannot be reliably derived without totals; absence is meaningful
+per_capita_electricity,16306,69.75,keep_missing,OWID-derived per-capita values; re-deriving risks inconsistency
+primary_energy_consumption,10122,43.3,keep_missing,Absence indicates no reporting or technology not deployed
+renewables_cons_change_pct,17482,74.78,keep_missing,First observation year and sparse reporting produce inherent NaN
+renewables_cons_change_twh,17084,73.08,keep_missing,First observation year and sparse reporting produce inherent NaN
+renewables_consumption,16972,72.6,keep_missing,Absence indicates no reporting or technology not deployed
+renewables_elec_per_capita,14781,63.23,keep_missing,OWID-derived per-capita values; re-deriving risks inconsistency
+renewables_electricity,13679,58.51,keep_missing,Absence indicates no reporting or technology not deployed
+renewables_energy_per_capita,18232,77.99,keep_missing,OWID-derived per-capita values; re-deriving risks inconsistency
+renewables_share_elec,15505,66.33,keep_missing,Share cannot be reliably derived without totals; absence is meaningful
+renewables_share_energy,16998,72.71,keep_missing,Share cannot be reliably derived without totals; absence is meaningful
+solar_cons_change_pct,20862,89.24,keep_missing,First observation year and sparse reporting produce inherent NaN
+solar_cons_change_twh,17084,73.08,keep_missing,First observation year and sparse reporting produce inherent NaN
+solar_consumption,16972,72.6,keep_missing,Technology not deployed or not reported in early years
+solar_elec_per_capita,14764,63.16,keep_missing,OWID-derived per-capita values; re-deriving risks inconsistency
+solar_electricity,13662,58.44,keep_missing,Technology not deployed or not reported in early years
+solar_energy_per_capita,18232,77.99,keep_missing,OWID-derived per-capita values; re-deriving risks inconsistency
+solar_share_elec,15508,66.34,keep_missing,Share cannot be reliably derived without totals; absence is meaningful
+solar_share_energy,16998,72.71,keep_missing,Share cannot be reliably derived without totals; absence is meaningful
+wind_cons_change_pct,20579,88.03,keep_missing,First observation year and sparse reporting produce inherent NaN
+wind_cons_change_twh,17084,73.08,keep_missing,First observation year and sparse reporting produce inherent NaN
+wind_consumption,16972,72.6,keep_missing,Technology not deployed or not reported in early years
+wind_elec_per_capita,14972,64.05,keep_missing,OWID-derived per-capita values; re-deriving risks inconsistency
+wind_electricity,13870,59.33,keep_missing,Technology not deployed or not reported in early years
+wind_energy_per_capita,18232,77.99,keep_missing,OWID-derived per-capita values; re-deriving risks inconsistency
+wind_share_elec,15716,67.23,keep_missing,Share cannot be reliably derived without totals; absence is meaningful
+wind_share_energy,16998,72.71,keep_missing,Share cannot be reliably derived without totals; absence is meaningful
+entity_type,0,0.0,keep_missing,Identifier columns must never be imputed

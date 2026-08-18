@@ -1,0 +1,88 @@
+2026-06-26 19:19:09,287 [INFO] pipeline: Starting EnergyShift preprocessing pipeline
+2026-06-26 19:19:09,288 [INFO] src.load_data: Loading raw data from C:\Users\Anudeep\Desktop\CS661\data\raw\owid-energy-data.csv
+2026-06-26 19:19:09,731 [INFO] src.load_data: Loaded 23377 rows x 130 columns
+2026-06-26 19:19:09,735 [INFO] src.load_data: Loading raw data from C:\Users\Anudeep\Desktop\CS661\data\raw\owid-energy-data.csv
+2026-06-26 19:19:10,106 [INFO] src.load_data: Loaded 23377 rows x 130 columns
+2026-06-26 19:19:10,279 [INFO] src.column_catalog: Built column catalog for 130 columns
+2026-06-26 19:19:10,301 [INFO] src.column_catalog: Saved column catalog to C:\Users\Anudeep\Desktop\CS661\data\reports\column_catalog.csv
+2026-06-26 19:19:12,797 [INFO] src.load_data: Saved 01_raw_loaded.csv (23377 rows, 130 cols)
+2026-06-26 19:19:19,022 [INFO] src.quality_audit: Saved 3 missing value plots
+2026-06-26 19:19:19,022 [INFO] src.quality_audit: Quality audit complete: 23377 rows
+2026-06-26 19:19:20,924 [INFO] src.load_data: Saved 02_post_audit.csv (23377 rows, 131 cols)
+2026-06-26 19:19:21,048 [INFO] src.missing_values: Missing value treatment applied; fills: [{'column': 'population', 'values_filled': 12, 'method': 'forward_fill_limit_2'}, {'column': 'gdp', 'values_filled': 437, 'method': 'forward_fill_limit_2'}]
+2026-06-26 19:19:23,059 [INFO] src.load_data: Saved 03_post_missing.csv (23377 rows, 131 cols)
+2026-06-26 19:19:23,089 [INFO] src.cleaning: Cleaning complete: 1164 corrections
+2026-06-26 19:19:25,197 [INFO] src.load_data: Saved 04_post_clean.csv (23377 rows, 131 cols)
+2026-06-26 19:19:36,239 [INFO] src.noise_analysis: Noise analysis: 3590 flags
+2026-06-26 19:19:44,212 [INFO] matplotlib.category: Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-06-26 19:19:44,220 [INFO] matplotlib.category: Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-06-26 19:19:44,514 [INFO] matplotlib.category: Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-06-26 19:19:44,520 [INFO] matplotlib.category: Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-06-26 19:19:44,809 [INFO] matplotlib.category: Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-06-26 19:19:44,816 [INFO] matplotlib.category: Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-06-26 19:19:46,847 [INFO] src.outliers: Saved 7 outlier visualizations
+2026-06-26 19:19:46,847 [INFO] src.outliers: Outlier analysis: 23055 flags
+2026-06-26 19:19:46,950 [INFO] src.feature_engineering: Feature engineering complete: 145 columns
+2026-06-26 19:19:48,969 [INFO] src.load_data: Saved 05_post_features.csv (23377 rows, 145 cols)
+2026-06-26 19:19:49,003 [INFO] src.wrangling: Viz dataset: 23377 rows x 60 cols
+2026-06-26 19:19:49,060 [INFO] src.wrangling: Long format: 76364 rows
+2026-06-26 19:19:51,454 [INFO] src.load_data: Saved energy_master_clean.csv (23377 rows, 145 cols)
+2026-06-26 19:19:52,293 [INFO] src.load_data: Saved energy_viz_ready.csv (23377 rows, 60 cols)
+2026-06-26 19:19:52,954 [INFO] src.load_data: Saved energy_countries_viz.csv (17221 rows, 60 cols)
+2026-06-26 19:19:53,159 [INFO] src.load_data: Saved energy_aggregates.csv (6156 rows, 60 cols)
+2026-06-26 19:19:53,164 [INFO] src.load_data: Saved energy_world.csv (126 rows, 60 cols)
+2026-06-26 19:19:53,414 [INFO] src.load_data: Saved energy_long.csv (76364 rows, 5 cols)
+2026-06-26 19:19:53,428 [INFO] src.load_data: Saved agg_by_country.csv (219 rows, 15 cols)
+2026-06-26 19:19:53,447 [INFO] src.load_data: Saved agg_by_decade.csv (1841 rows, 11 cols)
+2026-06-26 19:19:53,450 [INFO] src.load_data: Saved agg_by_year_global.csv (126 rows, 13 cols)
+2026-06-26 19:19:53,454 [INFO] src.load_data: Saved agg_by_entity_type.csv (755 rows, 5 cols)
+2026-06-26 19:19:53,617 [INFO] src.load_data: Saved agg_energy_mix.csv (23377 rows, 12 cols)
+2026-06-26 19:19:53,744 [INFO] src.load_data: Saved agg_renewable_fossil.csv (23377 rows, 8 cols)
+2026-06-26 19:19:53,772 [INFO] pipeline: Pipeline complete.
+2026-06-26 19:19:53,772 [INFO] pipeline: Master: 23377 rows x 145 cols
+2026-06-26 19:19:53,772 [INFO] pipeline: Viz-ready: 23377 rows x 60 cols
+2026-06-26 19:19:53,773 [INFO] pipeline: Noise flags: 3590 | Outlier flags: 23055
+2026-06-26 19:20:57,096 [INFO] pipeline: Starting EnergyShift preprocessing pipeline
+2026-06-26 19:20:57,097 [INFO] src.load_data: Loading raw data from C:\Users\Anudeep\Desktop\CS661\data\raw\owid-energy-data.csv
+2026-06-26 19:20:57,573 [INFO] src.load_data: Loaded 23377 rows x 130 columns
+2026-06-26 19:20:57,576 [INFO] src.load_data: Loading raw data from C:\Users\Anudeep\Desktop\CS661\data\raw\owid-energy-data.csv
+2026-06-26 19:20:57,894 [INFO] src.load_data: Loaded 23377 rows x 130 columns
+2026-06-26 19:20:58,048 [INFO] src.column_catalog: Built column catalog for 130 columns
+2026-06-26 19:20:58,058 [INFO] src.column_catalog: Saved column catalog to C:\Users\Anudeep\Desktop\CS661\data\reports\column_catalog.csv
+2026-06-26 19:21:00,252 [INFO] src.load_data: Saved 01_raw_loaded.csv (23377 rows, 130 cols)
+2026-06-26 19:21:05,550 [INFO] src.quality_audit: Saved 3 missing value plots
+2026-06-26 19:21:05,550 [INFO] src.quality_audit: Quality audit complete: 23377 rows
+2026-06-26 19:21:07,513 [INFO] src.load_data: Saved 02_post_audit.csv (23377 rows, 131 cols)
+2026-06-26 19:21:07,642 [INFO] src.missing_values: Missing value treatment applied; fills: [{'column': 'population', 'values_filled': 12, 'method': 'forward_fill_limit_2'}, {'column': 'gdp', 'values_filled': 437, 'method': 'forward_fill_limit_2'}]
+2026-06-26 19:21:09,778 [INFO] src.load_data: Saved 03_post_missing.csv (23377 rows, 131 cols)
+2026-06-26 19:21:09,806 [INFO] src.cleaning: Cleaning complete: 0 corrections
+2026-06-26 19:21:11,936 [INFO] src.load_data: Saved 04_post_clean.csv (23377 rows, 131 cols)
+2026-06-26 19:21:22,097 [INFO] src.noise_analysis: Noise analysis: 3588 flags
+2026-06-26 19:21:30,740 [INFO] matplotlib.category: Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-06-26 19:21:30,752 [INFO] matplotlib.category: Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-06-26 19:21:31,078 [INFO] matplotlib.category: Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-06-26 19:21:31,089 [INFO] matplotlib.category: Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-06-26 19:21:31,449 [INFO] matplotlib.category: Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-06-26 19:21:31,461 [INFO] matplotlib.category: Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-06-26 19:21:33,606 [INFO] src.outliers: Saved 7 outlier visualizations
+2026-06-26 19:21:33,606 [INFO] src.outliers: Outlier analysis: 23055 flags
+2026-06-26 19:21:33,702 [INFO] src.feature_engineering: Feature engineering complete: 145 columns
+2026-06-26 19:21:36,004 [INFO] src.load_data: Saved 05_post_features.csv (23377 rows, 145 cols)
+2026-06-26 19:21:36,042 [INFO] src.wrangling: Viz dataset: 23377 rows x 60 cols
+2026-06-26 19:21:36,094 [INFO] src.wrangling: Long format: 76364 rows
+2026-06-26 19:21:38,611 [INFO] src.load_data: Saved energy_master_clean.csv (23377 rows, 145 cols)
+2026-06-26 19:21:39,424 [INFO] src.load_data: Saved energy_viz_ready.csv (23377 rows, 60 cols)
+2026-06-26 19:21:40,089 [INFO] src.load_data: Saved energy_countries_viz.csv (17221 rows, 60 cols)
+2026-06-26 19:21:40,300 [INFO] src.load_data: Saved energy_aggregates.csv (6156 rows, 60 cols)
+2026-06-26 19:21:40,307 [INFO] src.load_data: Saved energy_world.csv (126 rows, 60 cols)
+2026-06-26 19:21:40,533 [INFO] src.load_data: Saved energy_long.csv (76364 rows, 5 cols)
+2026-06-26 19:21:40,540 [INFO] src.load_data: Saved agg_by_country.csv (219 rows, 15 cols)
+2026-06-26 19:21:40,560 [INFO] src.load_data: Saved agg_by_decade.csv (1841 rows, 11 cols)
+2026-06-26 19:21:40,563 [INFO] src.load_data: Saved agg_by_year_global.csv (126 rows, 13 cols)
+2026-06-26 19:21:40,568 [INFO] src.load_data: Saved agg_by_entity_type.csv (755 rows, 5 cols)
+2026-06-26 19:21:40,759 [INFO] src.load_data: Saved agg_energy_mix.csv (23377 rows, 12 cols)
+2026-06-26 19:21:40,880 [INFO] src.load_data: Saved agg_renewable_fossil.csv (23377 rows, 8 cols)
+2026-06-26 19:21:40,898 [INFO] pipeline: Pipeline complete.
+2026-06-26 19:21:40,898 [INFO] pipeline: Master: 23377 rows x 145 cols
+2026-06-26 19:21:40,898 [INFO] pipeline: Viz-ready: 23377 rows x 60 cols
+2026-06-26 19:21:40,898 [INFO] pipeline: Noise flags: 3588 | Outlier flags: 23055

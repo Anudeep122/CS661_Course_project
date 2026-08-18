@@ -1,0 +1,577 @@
+/* =========================================================
+   EnergyShift — combined app stylesheet
+   ========================================================= */
+
+:root {
+  --brand-green: #0b3d2e;
+  --brand-green-soft: rgba(11, 61, 46, 0.18);
+}
+
+/* ---- Sliders ---- */
+.rc-slider-track { background-color: var(--brand-green) !important; }
+.rc-slider-handle { border-color: var(--brand-green) !important; }
+.rc-slider-handle:hover,
+.rc-slider-handle:active,
+.rc-slider-handle:focus {
+  border-color: var(--brand-green) !important;
+  box-shadow: 0 0 0 5px var(--brand-green-soft) !important;
+}
+.rc-slider-dot-active { border-color: var(--brand-green) !important; }
+.rc-slider-mark-text-active { color: var(--brand-green) !important; font-weight: 600; }
+.rc-slider-tooltip-inner { background-color: var(--brand-green) !important; box-shadow: none !important; }
+.rc-slider-tooltip-arrow { border-top-color: var(--brand-green) !important; }
+
+.Select-control:hover,
+.dash-dropdown .Select-control { border-color: #c9d6df !important; }
+
+.viz-card {
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 1.25rem 1.5rem;
+  background-color: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+/* ---- Collapsing header on scroll ---- */
+.app-header {
+    position: sticky;
+    top: 0;
+    z-index: 3000;
+    background: #ffffff;
+    transition: box-shadow 0.25s ease;
+}
+.app-header.collapsed { box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15); }
+
+.app-header-full {
+    max-height: 160px;
+    opacity: 1;
+    transition: max-height 0.3s ease, opacity 0.2s ease;
+}
+.app-header.collapsed .app-header-full { max-height: 0; opacity: 0; overflow: hidden; }
+
+.app-header-collapsed-bar {
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 1.5rem;
+    background: #0b3d2e;
+    color: #ffffff;
+    transition: max-height 0.3s ease, opacity 0.25s ease;
+}
+.app-header.collapsed .app-header-collapsed-bar {
+    max-height: 44px;
+    opacity: 1;
+    padding-top: 0.6rem;
+    padding-bottom: 0.6rem;
+}
+.collapsed-brand { font-weight: 700; font-size: 1.05rem; }
+.collapsed-tab-label { font-weight: 500; font-size: 0.95rem; color: #c9d6df; }
+
+.tab-viz-height { height: 56vh; min-height: 320px; }
+.tab-viz-height--tall { height: 62vh; min-height: 360px; }
+
+.navbar-brand-custom { cursor: pointer; }
+.navbar-brand-custom:hover { opacity: 0.85; }
+
+/* ---- Navbar left group (Home button + brand) ---- */
+.navbar-left-group {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+/* ---- Prev / Next section step buttons ---- */
+.nav-step-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.nav-step-btn {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.06);
+  cursor: pointer;
+  padding: 0;
+  transition: background 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
+}
+.nav-step-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.75);
+  transform: translateY(-1px);
+}
+.nav-step-btn:active {
+  transform: translateY(0);
+  background: rgba(255, 255, 255, 0.22);
+}
+.nav-step-btn::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  border-top: 2px solid #ffffff;
+  border-right: 2px solid #ffffff;
+  border-radius: 1.5px;
+}
+.nav-step-btn--prev::before {
+  transform: translate(-30%, -50%) rotate(-135deg);
+}
+.nav-step-btn--next::before {
+  transform: translate(-70%, -50%) rotate(45deg);
+}
+
+/* ---- Navbar right group (tagline + hamburger menu) ---- */
+.navbar-right-group {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.nav-menu-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  z-index: 3001;
+}
+
+/* ---- Navbar background art: factory/smoke on the left (non-renewable),
+   greenery on the right (renewable). Both SVGs are baked at low opacity
+   already, so they read as a soft watermark behind the solid green
+   background-color -- no blend-mode or z-index tricks needed, since
+   background-image always paints behind an element's real content. ---- */
+.app-navbar-bg {
+  background-image:
+    url('/assets/nav-nonrenewable.svg'),
+    url('/assets/nav-renewable.svg');
+  background-repeat: no-repeat, no-repeat;
+  background-position: left 60px center, right 60px center;
+  background-size: 620px 100%, 620px 100%;
+}
+
+/* ---- Middle transition arrows: sits between the brand and the tagline,
+   flowing left (grey/fossil) to right (green/renewable) to suggest the
+   shift the dashboard is named after. ---- */
+.nav-transition-arrows {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  opacity: 0.9;
+}
+.nav-arrow {
+  font-size: 2rem;
+  line-height: 1;
+  animation: nav-arrow-flow 1.8s ease-in-out infinite;
+}
+.nav-arrow:nth-child(1) { color: #cfd8d3; animation-delay: 0s; }
+.nav-arrow:nth-child(2) { color: #8fc98a; animation-delay: 0.2s; }
+.nav-arrow:nth-child(3) { color: #4caf50; animation-delay: 0.4s; }
+
+@keyframes nav-arrow-flow {
+  0%, 100% { opacity: 0.25; transform: translateX(-3px); }
+  50%      { opacity: 1;    transform: translateX(3px); }
+}
+
+@media (max-width: 900px) {
+  .nav-transition-arrows { display: none; }
+}
+
+.hamburger-icon {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 34px;
+  height: 34px;
+  padding: 8px 6px;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: background 0.2s ease;
+}
+.hamburger-icon:hover { background: rgba(255, 255, 255, 0.12); }
+.hamburger-bar {
+  display: block;
+  width: 100%;
+  height: 2px;
+  border-radius: 2px;
+  background: #ffffff;
+}
+
+.nav-menu-dropdown {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  padding-top: 10px; /* keeps the hover chain unbroken; visual gap comes from padding, not margin */
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s;
+  z-index: 4000;
+}
+.nav-menu-wrapper:hover .nav-menu-dropdown,
+.nav-menu-dropdown:hover {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: translateY(0) !important;
+}
+
+.nav-menu-dropdown-inner {
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+  padding: 10px;
+  min-width: 260px;
+}
+
+.nav-menu-item {
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--brand-green);
+  cursor: pointer;
+  transition: background 0.15s ease;
+  white-space: nowrap;
+}
+.nav-menu-item:hover { background: #e8f0ec; }
+.back-home-btn {
+  border-radius: 8px !important;
+  font-weight: 600 !important;
+  font-size: 0.92rem !important;
+  padding: 0.4rem 1rem !important;
+  border: 1px solid rgba(255, 255, 255, 0.35) !important;
+  color: var(--brand-green) !important;
+  background: #ffffff !important;
+}
+.back-home-btn:hover {
+  background: #e8f0ec !important;
+}
+.current-view-pill {
+  display: inline-flex;
+  align-items: center;
+  background: var(--brand-green);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.85rem;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+}
+
+/* ---- Page transition (Home <-> section) ---- */
+#tab-content { overflow-x: hidden; }
+
+.tab-content-wrapper {
+  animation-duration: 0.45s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  animation-fill-mode: both;
+}
+.tab-content-wrapper.enter-home {
+  animation-name: es-slide-in-from-left;
+}
+.tab-content-wrapper.enter-section {
+  animation-name: es-slide-in-from-right;
+}
+
+@keyframes es-slide-in-from-left {
+  from { opacity: 0; transform: translateX(-40px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes es-slide-in-from-right {
+  from { opacity: 0; transform: translateX(40px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* =========================================================
+   Home screen — bento grid of section preview cards
+   ========================================================= */
+
+.home-intro { padding: 1.5rem 2rem 0 2rem; }
+.home-intro h3 { margin-bottom: 0.25rem; }
+
+.home-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: 180px;   /* was: 150px */
+  gap: 16px;
+  padding: 1rem 2rem 2rem 2rem;
+  grid-template-areas:
+    "globe globe mix   mix"
+    "globe globe gdp1  gdp2"
+    "comp   speed event event";
+}
+
+.home-card--globe { grid-area: globe; }
+.home-card--mix   { grid-area: mix; }
+.home-card--gdp1  { grid-area: gdp1; }
+.home-card--gdp2  { grid-area: gdp2; }
+.home-card--comp  { grid-area: comp; }
+.home-card--speed { grid-area: speed; }
+.home-card--event { grid-area: event; }
+
+/* Live-globe card */
+.home-card {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  cursor: pointer;
+  background: #0b1026;
+  border: 1px solid #e2e8e5;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.home-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Always interactive -- drag to rotate, scroll to zoom, works directly.
+   Only a double-click (handled in globe-interactions.js) navigates. */
+.home-card-media--graph {
+  position: absolute;
+  inset: 0;
+  pointer-events: auto;
+}
+
+.home-card-label {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  padding: 10px 14px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0));
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.85rem;
+  pointer-events: none;
+  z-index: 3;
+}
+#tab-content h2,
+#tab-content h3 {
+  font-weight: 700;
+}
+
+.home-card--globe .home-card-label { font-size: 1rem; }
+
+/* Play button + year slider row, overlaid at the bottom of the globe card */
+/* Play button + year slider row, overlaid at the bottom of the globe card */
+.home-globe-controls {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 44px;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.home-globe-play-btn {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+}
+.home-globe-play-btn:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+/* Play icon: pure-CSS triangle, no emoji/font glyph */
+.icon-triangle {
+  width: 0;
+  height: 0;
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+  border-left: 8px solid #ffffff;
+  margin-left: 2px;
+}
+
+/* Pause icon: two bars, pure CSS */
+.icon-pause {
+  width: 8px;
+  height: 10px;
+  position: relative;
+}
+.icon-pause::before,
+.icon-pause::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 3px;
+  height: 10px;
+  background: #ffffff;
+}
+.icon-pause::before { left: 0; }
+.icon-pause::after { right: 0; }
+
+.home-globe-slider {
+  flex: 1;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  margin-top: 20px;
+}
+.home-globe-slider .rc-slider-rail {
+  background: rgba(255, 255, 255, 0.25);
+}
+.home-globe-slider .rc-slider-track {
+  background-color: #ffffff !important;
+}
+.home-globe-slider .rc-slider-handle {
+  border-color: #ffffff !important;
+}
+/* Guarantees no stray tick labels/marks render under the slider,
+   regardless of Dash/rc-slider version defaults. */
+.home-globe-slider .rc-slider-mark,
+.home-globe-slider .rc-slider-dot,
+.home-globe-slider .rc-slider-tooltip {
+  display: none !important;
+}
+
+/* Dash 4's rebuilt Slider (Radix-based) uses different class names than
+   the old rc-slider component the rules above were written for. It
+   renders a live-editable numeric input showing the current value (the
+   floating white "year" box) and a .dash-slider-mark div per tick along
+   the rail -- both redundant here since the year is already shown as a
+   watermark inside the globe itself. Hide both, and let the track fill
+   the space the input used to occupy. */
+.home-globe-slider .dash-range-slider-input,
+.home-globe-slider input[type="number"] {
+  display: none !important;
+}
+.home-globe-slider .dash-slider-mark {
+  display: none !important;
+}
+.home-globe-slider .dash-slider-wrapper {
+  flex: 1;
+  width: 100%;
+}
+.home-globe-slider .dash-slider-track {
+  background-color: rgba(255, 255, 255, 0.25) !important;
+}
+.home-globe-slider .dash-slider-range {
+  background-color: #ffffff !important;
+}
+.home-globe-slider .dash-slider-thumb {
+  border-color: #ffffff !important;
+  background-color: #ffffff !important;
+}
+/* Icon/text cards, with a hover-reveal preview image */
+.home-icon-card {
+  position: relative;
+  border-radius: 14px;
+  cursor: pointer;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  /* justify-content: flex-end; */
+  align-items: center;
+  text-align: center;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  overflow: hidden;
+}
+.home-icon-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+}
+
+.home-icon-hover-media {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  z-index: 0;
+}
+.home-icon-card:hover .home-icon-hover-media {
+  opacity: 1;
+}
+
+/* Dark gradient behind the title, grows in on hover for legibility
+   against the now-visible preview image */
+.home-icon-card::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.68), rgba(0, 0, 0, 0));
+  opacity: 0;
+  transition: opacity 0.25s ease, height 0.25s ease;
+  z-index: 1;
+}
+.home-icon-card:hover::after {
+  opacity: 1;
+  height: 65%;
+}
+
+.home-icon-card .desc {
+  position: relative;
+  z-index: 2;
+  transition: opacity 0.2s ease;
+}
+.home-icon-card:hover .desc {
+  opacity: 0;
+}
+
+.home-icon-card .title {
+  position: relative;
+  z-index: 2;
+  font-weight: 700;
+  font-size: 1.4rem;
+  color: #111827;
+  margin-bottom: 3px;
+  transition: color 0.2s ease;
+}
+.home-icon-card:hover .title {
+  color: #ffffff;
+}
+
+.home-icon-card .desc { font-size: 0.74rem; color: #4b5563; line-height: 1.3; }
+
+/* Big faint emoji watermark, centered in the card behind the text.
+   Fades out on hover so the preview image underneath reads cleanly. */
+.icon-watermark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 6.5rem;
+  line-height: 1;
+  opacity: 0.16;
+  z-index: 0;
+  pointer-events: none;
+  filter: grayscale(0.15);
+  transition: opacity 0.25s ease;
+}
+.home-icon-card:hover .icon-watermark {
+  opacity: 0;
+}
+
+/* Pastel accents per card */
+.home-icon-card--mix   { background: #dff2ff; }
+.home-icon-card--gdp1  { background: #eef2fb; }
+.home-icon-card--gdp2  { background: #fdf0ec; }
+.home-icon-card--comp  { background: #fbf3df; }
+.home-icon-card--speed { background: #f1ecfb; }
+.home-icon-card--event { background: #e9f7f7; }

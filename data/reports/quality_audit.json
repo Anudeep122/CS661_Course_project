@@ -1,0 +1,25 @@
+{
+  "duplicates": {
+    "exact_duplicate_rows": 0,
+    "duplicate_country_year_rows": 0,
+    "unique_countries": 314,
+    "iso_codes_with_multiple_countries": {},
+    "rows_removed": 0
+  },
+  "row_count": 23377,
+  "column_count": 131,
+  "year_range": [
+    1900,
+    2025
+  ],
+  "entity_type_counts": {
+    "country": 17221,
+    "region": 3702,
+    "political_group": 1033,
+    "continent": 795,
+    "income_group": 500,
+    "world": 126
+  },
+  "entities_without_iso": 95,
+  "unit_consistency": "All energy volumes in TWh/kWh; shares in %; emissions in Mt CO2eq; carbon intensity in gCO2/kWh"
+}
